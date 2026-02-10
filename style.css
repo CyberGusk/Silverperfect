@@ -1,1 +1,240 @@
-/* Add styles here */
+body {
+    font-family: 'Belleza', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #fff0f5; /* Very light pink background */
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: #ffe4e1; /* Light pink card background */
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid #ffb6c1; /* Pink border */
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative; /* Ensure container is in a stacking context */
+    z-index: 2; /* Place container above the hearts */
+}
+
+.gif-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #ffb6c1;
+}
+
+#flower-gif, #celebration-gif {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1 {
+    color: #a52a2a; /* Brownish red */
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #5a5a5a;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    font-family: 'Belleza', sans-serif;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 15px 30px;
+    transition: all 0.3s ease;
+}
+
+#yes-btn {
+    background-color: #a52a2a; /* Brownish red */
+    color: white;
+}
+
+#no-btn {
+    background-color: #ffb6c1;
+    color: #a52a2a;
+    border: 2px solid #a52a2a;
+}
+
+.hidden {
+    display: none;
+}
+
+.rejection-message {
+    margin-top: 15px;
+    color: #a52a2a;
+    font-size: 1em;
+    height: 20px;
+}
+
+/* Celebration Screen Styles */
+.celebration-title {
+    color: #a52a2a;
+    font-size: 2.5em;
+}
+
+.celebration-subtitle {
+    color: #5a5a5a;
+    font-size: 1.2em;
+    margin: 5px 0;
+}
+
+.hearts-row {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.coded-heart {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    transform: rotate(-45deg);
+    background-color: #a52a2a;
+}
+
+.coded-heart::before,
+.coded-heart::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #a52a2a;
+}
+
+.coded-heart::before {
+    top: -15px;
+    left: 0;
+}
+
+.coded-heart::after {
+    top: 0;
+    left: 15px;
+}
+
+/* Falling Hearts Animation */
+#hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1; /* Place hearts behind the container but above the background */
+}
+
+.heart {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: var(--heart-color);
+    transform: rotate(-45deg);
+    animation: fall 10s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: var(--heart-color);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -12px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 12px;
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        opacity: 1;
+    }
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform: rotate(-45deg) translateX(50px) rotate(360deg);
+    }
+}
+
+/* Flower Animation */
+.flower {
+    position: absolute;
+    width: 150px; 
+    height: 150px;
+    z-index: 3;
+    animation: sway 8s ease-in-out infinite;
+}
+
+.flower img {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px rgba(255, 182, 193, 0.5));
+}
+
+#flower-tl {
+    top: -30px;
+    left: -30px;
+    transform: rotate(-15deg);
+    animation-delay: -2s;
+}
+
+#flower-tr {
+    top: -30px;
+    right: -30px;
+    transform: rotate(105deg);
+}
+
+#flower-bl {
+    bottom: -30px;
+    left: -30px;
+    transform: rotate(255deg);
+    animation-delay: -4s;
+}
+
+#flower-br {
+    bottom: -30px;
+    right: -30px;
+    transform: rotate(165deg);
+    animation-delay: -6s;
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(10deg) scale(1.05);
+    }
+}

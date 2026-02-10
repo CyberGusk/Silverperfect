@@ -1,14 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="flower" id="flower-tl"><img src="https://i.pinimg.com/originals/b5/2f/dd/b52fdde02395d2090de7b040aae281dd.gif"></div>
+    <div class="flower" id="flower-tr"><img src="https://i.pinimg.com/originals/b5/2f/dd/b52fdde02395d2090de7b040aae281dd.gif"></div>
+    <div class="container">
+        <div id="question-container">
+            <div class="gif-container">
+                 <img id="flower-gif" src="https://media.tenor.com/BxibqUT9-I0AAAAM/dudu-flower.gif" alt="Flower GIF">
+            </div>
+            <h1>Silverperfect will you be my valentine</h1>
+            <p class="subtitle">Every moment with you is like a dream come true...</p>
+            <div class="buttons">
+                <button id="yes-btn">&#x2764; Yes</button>
+                <button id="no-btn">&#x1F494; No</button>
+            </div>
+            <div id="rejection-message" class="rejection-message"></div>
+        </div>
+        <div id="celebration-container" class="hidden">
+            <div class="gif-container"> 
+                <img id="celebration-gif" src="https://media.tenor.com/CNJSyzMIkskAAAAj/bubu-dudu-sseeyall.gif" alt="Celebration GIF">
+            </div>
+            <h1 class="celebration-title">Yay! ✨</h1>
+            <p class="celebration-subtitle">I knew you would say yes!</p>
+            <p class="celebration-subtitle">I love you so much!</p>
+            <div class="hearts-row">
+                <div class="coded-heart"></div>
+                <div class="coded-heart"></div>
+                <div class="coded-heart"></div>
+                <div class="coded-heart"></div>
+                <div class="coded-heart"></div>
+            </div>
+        </div>
+    </div>
+    <div class="flower" id="flower-bl"><img src="https://i.pinimg.com/originals/b5/2f/dd/b52fdde02395d2090de7b040aae281dd.gif"></div>
+    <div class="flower" id="flower-br"><img src="https://i.pinimg.com/originals/b5/2f/dd/b52fdde02395d2090de7b040aae281dd.gif"></div>
+    <div id="hearts-container"></div>
+    <script src="main.js"></script>
 </body>
 </html>
